@@ -1,0 +1,43 @@
+# Local configuration and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Virtual environments and Python-generated files
+**/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies and build output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+
+# User uploads and database backups
+backend/uploads/*
+!backend/uploads/.gitkeep
+backups/
+*.dump
+*.dump.gz
+*.sqlite
+*.sqlite3
+*.db
+.chroma/
+**/.chroma/
+terraform.tfstate
+terraform.tfstate.*
+.terraform/
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Playwright test artifacts
+**/test-results/
+**/playwright-report/
+**/playwright/.cache/

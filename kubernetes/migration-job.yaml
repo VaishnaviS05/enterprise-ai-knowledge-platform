@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: knowledge-db-migration
+  namespace: knowledge-platform
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app: knowledge-migration
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migration
+          image: ghcr.io/your-org/enterprise-ai-knowledge-platform-backend:latest
+          command: ["alembic", "upgrade", "head"]
+          envFrom:
+            - configMapRef:
+                name: knowledge-platform-config
+          env:
+            - name: DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: knowledge-platform-secrets
+                  key: DATABASE_PASSWORD
